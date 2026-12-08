@@ -1,6 +1,5 @@
 import { apiInitializer } from "discourse/lib/api";
 import GuestGateModal from "../components/modal/guest-gate";
-import { cleanupLightboxes } from "discourse/lib/lightbox";
 import { currentPath, trackGuestGateEvent } from "../lib/guest-gate-analytics";
 
 const SESSION_KEY = "discourse-guest-gate:shown";
@@ -57,15 +56,26 @@ function createGateController(api, modal) {
     });
 
     if (usesLightbox()) {
-      api.onAppEvent("lightbox:opened", () => {
-        if (!currentPageEligible || shouldStopForSession()) {
-          return;
-        }
+      // Core no longer fires "lightbox:opened" nor exports cleanupLightboxes
+      // (PhotoSwipe lightbox). Intercept the click before the lightbox opens.
+      document.addEventListener(
+        "click",
+        (event) => {
+          if (!event.target.closest?.(".cooked a.lightbox")) {
+            return;
+          }
 
-        if (scheduleGate("lightbox")) {
-          cleanupLightboxes();
-        }
-      });
+          if (!currentPageEligible || shouldStopForSession()) {
+            return;
+          }
+
+          if (scheduleGate("lightbox")) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
     }
   }
 
