@@ -201,6 +201,11 @@ custom_gate_image_width:
   default: "150px"
   description: "Width of the custom Guest Gate image. Examples: <code>150px</code>, <code>50%</code>, <code>100%</code>."
 
+custom_gate_image_aspect_ratio:
+  type: string
+  default: "1 / 1"
+  description: "Proportion (width / height) of the custom Guest Gate image, e.g. <code>1 / 1</code> or <code>16 / 9</code>. Reserves its space before it loads so the gate does not jump (CLS)."
+
 custom_gate_image_position:
   type: enum
   default: center

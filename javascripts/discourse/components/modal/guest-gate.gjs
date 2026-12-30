@@ -146,7 +146,7 @@ export default class GuestGateModal extends Component {
               <img
                 src={{settings.custom_gate_image}}
                 alt={{this.customImageAlt}}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             {{/if}}

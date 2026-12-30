@@ -99,6 +99,8 @@
         width: #{$custom_gate_image_width};
         max-width: 100%;
         height: auto;
+        aspect-ratio: #{$custom_gate_image_aspect_ratio};
+        object-fit: contain;
         margin-bottom: 0.75em;
       }
 
