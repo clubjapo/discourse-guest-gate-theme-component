@@ -1,3 +1,11 @@
+gate_style:
+  type: enum
+  default: modal
+  choices:
+    - modal
+    - first_post
+  description: "<b>modal</b>: blocking window, shown as configured below. <b>first_post</b>: guests read the first post of a topic and sign up to read the replies; no window is shown and the trigger, repeat and custom design settings are ignored."
+
 url_for_show:
   type: list
   list_type: simple

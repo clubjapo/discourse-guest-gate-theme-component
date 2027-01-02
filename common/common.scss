@@ -129,3 +129,65 @@
     }
   }
 }
+
+// Sign-up box after the first post (gate_style: first_post)
+.first-post-gate {
+  box-sizing: border-box;
+  max-width: 36rem;
+  margin: 1.5em auto 2em;
+  padding: 1.5em 1.25em;
+  border: 1px solid var(--primary-low);
+  border-radius: 14px;
+  background: var(--secondary);
+  text-align: center;
+
+  h2 {
+    margin: 0 0 0.35em;
+    font-size: var(--font-up-2);
+  }
+
+  p {
+    margin: 0 0 1em;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    max-width: 22rem;
+    margin: 0 auto 1em;
+
+    .btn {
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 10px;
+    }
+
+    .--google_oauth2 {
+      background: var(--tertiary);
+      color: var(--secondary);
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em 1.25em;
+    margin: 0;
+    font-size: var(--font-down-1);
+  }
+}
+
+// Other ways into the replies, useless while they are closed.
+body:has(.first-post-gate) {
+  .timeline-container,
+  .topic-timeline,
+  #topic-progress-wrapper,
+  #topic-footer-buttons,
+  .post__topic-map,
+  .topic-post .show-replies {
+    // The forum theme forces display on post buttons.
+    display: none !important;
+  }
+}
