@@ -1,3 +1,11 @@
+gate_style:
+  type: enum
+  default: modal
+  choices:
+    - modal
+    - first_post
+  description: "<b>modal</b>: blocking window, shown as configured below. <b>first_post</b>: guests read the first post of a topic and sign up to read the replies; no window is shown and the trigger, repeat and custom design settings are ignored."
+
 url_for_show:
   type: list
   list_type: simple
@@ -262,8 +270,8 @@ custom_gate_link_color:
 
 enable_analytics:
   type: bool
-  default: false
-  description: "Track Guest Gate impressions (when it appears, on which page, and why) and clicks (Log In / Sign Up / dismiss) for analytics. Events are pushed to window.dataLayer (Google Tag Manager / GA4) and dispatched as a `discourse-guest-gate:analytics` browser event so you can also forward them to your own tool. No personal data is collected."
+  default: true
+  description: "Track Guest Gate impressions (when it appears, on which page, and why) and clicks (Log In / Sign Up / dismiss) for analytics. Events are sent with window.gtag (GA4) when present, or pushed to window.dataLayer (Google Tag Manager), and dispatched as a `discourse-guest-gate:analytics` browser event so you can also forward them to your own tool. No personal data is collected."
 
 analytics_debug_logging:
   type: bool

@@ -1,13 +1,15 @@
 import { apiInitializer } from "discourse/lib/api";
 import GuestGateModal from "../components/modal/guest-gate";
 import { currentPath, trackGuestGateEvent } from "../lib/guest-gate-analytics";
+import { matchesGateVisibility } from "../lib/guest-gate-visibility";
 
 const SESSION_KEY = "discourse-guest-gate:shown";
 
 export default apiInitializer("1.8.0", (api) => { 
   const currentUser = api.container.lookup("service:current-user");
 
-  if (currentUser) {
+  // "first_post" is handled by first-post-gate.js
+  if (currentUser || settings.gate_style === "first_post") {
     return;
   }
 
@@ -290,55 +292,6 @@ function getShowDelay() {
 function positiveInteger(value, fallback) {
   const parsed = Number.parseInt(value, 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
-}
-
-function matchesGateVisibility(url) {
-  const path = normalizePath(url);
-  const showPatterns = splitPatterns(settings.url_for_show);
-  const hidePatterns = splitPatterns(settings.url_for_hide);
-
-  const shouldShow =
-    showPatterns.length === 0 ||
-    showPatterns.some((pattern) => matchesPattern(path, pattern));
-  const shouldHide = hidePatterns.some((pattern) => matchesPattern(path, pattern));
-
-  return shouldShow && !shouldHide;
-}
-
-function splitPatterns(value) {
-  if (!value) {
-    return [];
-  }
-
-  return value
-    .split("|")
-    .map((pattern) => normalizePath(pattern.trim()))
-    .filter(Boolean);
-}
-
-function normalizePath(value) {
-  if (!value) {
-    return "/";
-  }
-
-  try {
-    const url = new URL(value, window.location.origin);
-    return url.pathname + url.search + url.hash;
-  } catch {
-    return value.startsWith("/") ? value : `/${value}`;
-  }
-}
-
-function matchesPattern(path, pattern) {
-  if (pattern === "*") {
-    return true;
-  }
-
-  if (pattern.endsWith("*")) {
-    return path.startsWith(pattern.slice(0, -1));
-  }
-
-  return path === pattern;
 }
 
 function randomInt(min, max) {

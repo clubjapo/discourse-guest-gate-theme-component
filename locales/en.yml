@@ -10,3 +10,14 @@ en:
     big_text: "Custom Big text"
     little_text: "Custom Little text"
     image_alt: ""
+  first_post_gate:
+    title:
+      one: "Keep reading the reply"
+      other: "Keep reading the %{count} replies"
+    text: "Create your free account and read the whole topic."
+    title_no_replies: "Join the conversation"
+    text_no_replies: "Create your free account to reply."
+    continue_with: "Continue with %{provider}"
+    email: "Use my email"
+    log_in: "Already have an account? Log in"
+    privacy: "Privacy"

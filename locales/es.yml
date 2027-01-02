@@ -1,0 +1,12 @@
+es:
+  first_post_gate:
+    title:
+      one: "Sigue leyendo la respuesta"
+      other: "Sigue leyendo las %{count} respuestas"
+    text: "Crea tu cuenta gratis y lee el hilo completo."
+    title_no_replies: "Únete a la conversación"
+    text_no_replies: "Crea tu cuenta gratis para responder."
+    continue_with: "Continuar con %{provider}"
+    email: "Usar mi correo"
+    log_in: "¿Ya tienes cuenta? Inicia sesión"
+    privacy: "Privacidad"
