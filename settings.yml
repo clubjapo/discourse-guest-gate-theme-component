@@ -1,6 +1,6 @@
 gate_style:
   type: enum
-  default: modal
+  default: first_post
   choices:
     - modal
     - first_post
