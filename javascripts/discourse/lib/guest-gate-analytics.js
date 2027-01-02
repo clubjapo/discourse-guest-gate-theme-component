@@ -1,5 +1,7 @@
 // Lightweight, privacy-conscious analytics helper.
-// Forwards events to window.dataLayer (GTM/GA4) or dispatches a 
+// Sends events to GA4 through window.gtag when the site loads it directly (gtag
+// ignores plain dataLayer objects, and it applies the visitor's cookie consent),
+// or to window.dataLayer for GTM. It also dispatches a
 // 'discourse-guest-gate:analytics' CustomEvent on document for custom integrations.
 // Active only when 'enable_analytics' is enabled; sends no PII.
 
@@ -15,8 +17,12 @@ export function trackGuestGateEvent(eventName, payload = {}) {
   };
 
   try {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(detail);
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload);
+    } else {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(detail);
+    }
   } catch {
     // dataLayer can be unavailable (blocked by an ad/tracker blocker, or a
     // strict CSP). Never let analytics break the gate itself.
@@ -37,5 +43,5 @@ export function trackGuestGateEvent(eventName, payload = {}) {
 }
 
 export function currentPath() {
-  return window.location.pathname + window.location.search;
+  return window.location.pathname;
 }
